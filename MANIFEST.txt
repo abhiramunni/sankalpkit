@@ -1,0 +1,8 @@
+SankalpKit — file manifest
+index.html — the whole app (single file)
+sankalpkit-hero.webp — AI-generated sunrise photo
+sankalpkit-flatlay.webp — AI-generated flat-lay photo
+favicon.svg, 404.html, robots.txt, sitemap.xml, LICENSE
+README.md, CHANGELOG.md, CONTRIBUTING.md, ACCESSIBILITY.md, PRIVACY.md
+qa-test.js — 61 jsdom assertions
+Guides: THREE-SANKALPS, NINETY-DAYS, TINY-STEP, SUNDAY-REVIEW, NEVER-MISS-TWICE, QUARTERS, TEMPLATES, STORAGE, RESTART
