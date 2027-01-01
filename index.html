@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SankalpKit — Resolutions That Survive February</title>
+<meta name="description" content="Pick three sankalps, run a 90-day sprint, tick a tiny step daily and review weekly. A calm New Year system that lasts past February.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf3e7;--paper2:#f3e7d3;--ink:#2b1a10;--muted:#7a5c44;--bronze:#a9712f;--amber:#e8a33d;--gold:#c98a2d;--terra:#c65a33;--card:#fffaf0;--line:#e4d2b4;--deep:#1d1109;--good:#7d8c3f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;line-height:1.08}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* intro */
+#intro{position:fixed;inset:0;z-index:90;background:radial-gradient(900px 600px at 50% 30%,#4a2c14,#1d1109 70%);color:#faf3e7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;transition:opacity .6s,visibility .6s;text-align:center;padding:24px}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+#intro .needle{transform-origin:60px 60px;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+#introTitle{font-family:Fraunces,serif;font-size:clamp(2.4rem,9vw,5rem);font-weight:800;letter-spacing:.04em}
+#introTitle span{display:inline-block;opacity:0;transform:translateY(26px) rotate(3deg);animation:rise .7s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#intro p{color:#e8cfa5;max-width:420px}
+.introbar{width:min(320px,70vw);height:5px;background:#ffffff2b;border-radius:99px;overflow:hidden}
+.introbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));animation:fill 3.6s linear forwards}
+@keyframes fill{to{width:100%}}
+#intro small{color:#c9a877;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem}
+/* header */
+header{position:sticky;top:0;z-index:40;background:#faf3e7d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.86rem;padding:7px 10px;border-radius:99px}
+nav a:hover{background:var(--paper2);color:var(--ink)}
+.daychip{background:var(--deep);color:#f6d9a8;border-radius:99px;padding:6px 12px;font-size:.78rem;font-weight:700;white-space:nowrap}
+/* hero */
+.hero{position:relative;border-radius:0 0 34px 34px;overflow:hidden;color:#fff8ec}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#1d1109cc 0%,#1d110977 52%,#1d110922),linear-gradient(0deg,#1d1109aa,transparent 55%)}
+.hero-in{position:relative;padding:74px 0 46px;max-width:680px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:#f2c57c}
+.hero h1{font-size:clamp(2.5rem,6.5vw,4.4rem);font-weight:800;margin:14px 0}
+.hero h1 em{color:#f2b04e;font-style:italic}
+.hero p.lead{font-size:1.08rem;color:#f7e8cf;max-width:540px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hstat{background:#fffaf01f;border:1px solid #ffffff38;backdrop-filter:blur(10px);border-radius:18px;padding:14px 18px;min-width:128px}
+.hstat b{display:block;font-family:Fraunces,serif;font-size:1.7rem;color:#ffd98f}
+.hstat span{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#f3ddba}
+/* sections */
+section{padding:58px 0 8px}
+.sec-head{max-width:720px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin:8px 0}
+.sec-head p{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+/* compass */
+.compass-grid{display:grid;grid-template-columns:380px 1fr;gap:34px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 18px 44px #7a4a1a14}
+.wheel{position:relative;width:min(340px,86vw);aspect-ratio:1;margin:0 auto}
+.wheel svg{width:100%;height:100%;filter:drop-shadow(0 14px 26px #7a4a1a2b)}
+.qbtn{position:absolute;width:86px;height:86px;border-radius:50%;border:2px solid #fffaf0;background:var(--deep);color:#f6d9a8;font-weight:800;box-shadow:0 10px 22px #2b1a1033;transition:transform .25s,background .25s}
+.qbtn small{display:block;font-weight:600;font-size:.62rem;letter-spacing:.08em;color:#e8cfa5}
+.qbtn:hover{transform:scale(1.07)}
+.qbtn.on{background:linear-gradient(145deg,var(--amber),var(--terra));color:#fff}
+.qbtn.on small{color:#ffe9c4}
+#q1{top:-8px;left:50%;transform:translateX(-50%)}#q1:hover{transform:translateX(-50%) scale(1.07)}
+#q2{right:-8px;top:50%;transform:translateY(-50%)}#q2:hover{transform:translateY(-50%) scale(1.07)}
+#q3{bottom:-8px;left:50%;transform:translateX(-50%)}#q3:hover{transform:translateX(-50%) scale(1.07)}
+#q4{left:-8px;top:50%;transform:translateY(-50%)}#q4:hover{transform:translateY(-50%) scale(1.07)}
+.quarter-card h3{font-size:1.7rem;margin-bottom:8px}
+.quarter-card p{color:var(--muted);max-width:560px}
+.quarter-card ul{margin:16px 0 0 18px;color:var(--ink)}
+.quarter-card li{margin:6px 0}
+.pill{display:inline-block;background:var(--paper2);border:1px solid var(--line);color:var(--bronze);font-weight:700;font-size:.76rem;border-radius:99px;padding:5px 11px;margin-bottom:12px}
+/* goals */
+.goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;position:relative;overflow:hidden;box-shadow:0 12px 30px #7a4a1a10;transition:transform .3s}
+.goal:hover{transform:translateY(-4px)}
+.goal:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--amber),var(--terra))}
+.goal .area{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--terra)}
+.goal h3{font-size:1.35rem;margin:8px 0 6px}
+.goal .why{color:var(--muted);font-size:.92rem}
+.goal dl{margin-top:14px;display:grid;gap:9px;font-size:.9rem}
+.goal dt{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze);font-weight:800}
+.goal dd{margin-top:1px}
+.prog-row{display:flex;align-items:center;gap:10px;margin-top:16px}
+.prog-row input[type=range]{flex:1;accent-color:var(--terra)}
+.prog-val{font-weight:800;color:var(--terra);min-width:44px;text-align:right}
+.goal-actions{display:flex;gap:8px;margin-top:14px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:700;font-size:.88rem;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:var(--paper2)}
+.btn.primary{background:linear-gradient(135deg,var(--amber),var(--terra));color:#fff;border:none;box-shadow:0 10px 22px #c65a3340}
+.btn.dark{background:var(--deep);color:#f6d9a8;border:none}
+.btn.danger{color:#a83a22}
+.empty{border:2px dashed var(--line);border-radius:24px;padding:34px;text-align:center;color:var(--muted);grid-column:1/-1;background:#fffaf080}
+/* templates + form */
+.tpl-rail{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.tpl{flex:0 0 210px;scroll-snap-align:start;text-align:left;background:var(--deep);color:#f7e8cf;border:none;border-radius:20px;padding:17px;transition:transform .25s}
+.tpl:hover{transform:translateY(-3px) rotate(-.5deg)}
+.tpl b{display:block;font-family:Fraunces,serif;font-size:1.05rem;color:#ffd98f;margin-bottom:5px}
+.tpl span{font-size:.82rem;color:#e3c9a2}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 16px 38px #7a4a1a12}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.86rem}
+.field small{color:var(--muted);font-size:.78rem}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:#fff;border-radius:13px;padding:11px 13px;width:100%}
+.msg{min-height:22px;font-weight:700;color:var(--terra);margin-top:12px}
+.msg.ok{color:var(--good)}
+/* sprint */
+.sprint{background:linear-gradient(160deg,#2b1a10,#4a2c14);color:#f7e8cf;border-radius:30px;padding:32px;box-shadow:0 22px 50px #2b1a1030}
+.sprint h2{color:#fff3dd}
+.sprint .sec-head p{color:#e3c9a2}
+.sprint-top{display:flex;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:22px}
+.sprint-top label{font-size:.8rem;font-weight:700;color:#f2c57c;display:grid;gap:6px}
+.sprint-top input[type=date]{border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:12px;padding:10px 12px;color-scheme:dark}
+.sprint-facts{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}
+.fact{background:#ffffff12;border:1px solid #ffffff26;border-radius:16px;padding:11px 16px;text-align:center}
+.fact b{display:block;font-family:Fraunces,serif;font-size:1.25rem;color:#ffd98f}
+.fact span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#e3c9a2}
+.bar{height:12px;background:#ffffff1f;border-radius:99px;overflow:hidden;margin:8px 0 22px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#f2d38a);border-radius:99px;transition:width .6s}
+.week-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.week{background:#ffffff10;border:1px solid #ffffff22;border-radius:18px;padding:15px;text-align:left;color:#f7e8cf;transition:transform .2s,background .2s;width:100%}
+.week:hover{transform:translateY(-2px)}
+.week b{color:#ffd98f;font-family:Fraunces,serif}
+.week p{font-size:.84rem;color:#ecd7b4;margin-top:4px}
+.week .tick{float:right;width:24px;height:24px;border-radius:50%;border:2px solid #f2c57c;display:grid;place-items:center;font-size:.8rem;color:transparent}
+.week.done{background:#e8a33d2b;border-color:#e8a33d}
+.week.done .tick{background:var(--amber);color:#2b1a10}
+.week.now{outline:2px solid #ffd98f}
+/* today */
+.today-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 14px 34px #7a4a1a10}
+.panel h3{font-size:1.45rem;margin-bottom:6px}
+.panel .sub{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.today-item{display:flex;align-items:center;gap:13px;border:1px solid var(--line);background:#fff;border-radius:17px;padding:14px 16px;margin-bottom:11px;width:100%;text-align:left;transition:transform .2s}
+.today-item:hover{transform:translateX(3px)}
+.today-item .box{flex:0 0 30px;height:30px;border-radius:10px;border:2px solid var(--bronze);display:grid;place-items:center;color:transparent;font-weight:800}
+.today-item.done{border-color:var(--amber);background:#fdf0d7}
+.today-item.done .box{background:linear-gradient(135deg,var(--amber),var(--terra));color:#fff;border-color:transparent}
+.today-item b{display:block}
+.today-item span{font-size:.84rem;color:var(--muted)}
+.streak-num{font-family:Fraunces,serif;font-size:4rem;font-weight:800;color:var(--terra);line-height:1}
+.dots{display:flex;gap:7px;margin:16px 0;flex-wrap:wrap}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--paper2);border:1px solid var(--line)}
+.dot.on{background:linear-gradient(135deg,var(--amber),var(--terra));border:none}
+.dot.today{outline:2px solid var(--ink);outline-offset:2px}
+.stepper{display:flex;align-items:center;gap:12px;margin-top:8px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.2rem;font-weight:800}
+.stepper b{font-family:Fraunces,serif;font-size:1.5rem;min-width:88px;text-align:center}
+/* review */
+.score-row{display:flex;gap:9px;margin:8px 0 16px}
+.score{flex:1;border:1px solid var(--line);background:#fff;border-radius:15px;padding:13px 4px;font-weight:800}
+.score small{display:block;font-weight:600;color:var(--muted);font-size:.68rem}
+.score.on{background:linear-gradient(135deg,var(--amber),var(--terra));color:#fff;border:none}
+.score.on small{color:#ffe9c4}
+.review-item{border-left:4px solid var(--amber);background:#fff;border-radius:0 15px 15px 0;padding:13px 16px;margin-bottom:11px}
+.review-item b{color:var(--terra)}
+.review-item p{font-size:.9rem;color:var(--muted)}
+/* guides */
+.guide{border:1px solid var(--line);background:var(--card);border-radius:18px;margin-bottom:11px;overflow:hidden}
+.guide>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:none;padding:18px 20px;text-align:left;font-family:Fraunces,serif;font-size:1.12rem;font-weight:650}
+.guide .chev{transition:transform .3s;color:var(--terra);font-size:1.2rem}
+.guide.open .chev{transform:rotate(180deg)}
+.guide .body{display:none;padding:0 20px 19px;color:var(--muted)}
+.guide.open .body{display:block}
+/* closing */
+.closing{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:28px;margin-bottom:60px}
+.closing img{width:100%;height:340px;object-fit:cover;border-radius:22px;animation:kb 24s ease-in-out infinite alternate}
+.closing h2{font-size:2rem;margin-bottom:10px}
+.closing p{color:var(--muted);margin-bottom:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.88rem}
+/* coach */
+#coach{position:fixed;inset:auto 18px 18px auto;z-index:60;width:min(350px,calc(100vw - 36px));background:var(--deep);color:#f7e8cf;border-radius:22px;padding:22px;box-shadow:0 24px 54px #1d110955;transform:translateY(24px);opacity:0;visibility:hidden;transition:.45s}
+#coach.show{transform:none;opacity:1;visibility:visible}
+#coach .step{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#f2c57c;font-weight:800}
+#coach h3{margin:8px 0;font-size:1.3rem;color:#fff3dd}
+#coach p{color:#e3c9a2;font-size:.92rem;margin-bottom:16px}
+@media(max-width:900px){.compass-grid,.today-grid,.closing{grid-template-columns:1fr}.goal-grid{grid-template-columns:1fr}.week-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}nav{display:none}.hero-in{padding:52px 0 36px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#e8a33d" stroke-width="2"/><circle cx="60" cy="60" r="44" fill="none" stroke="#ffffff33"/><g class="needle"><polygon points="60,18 68,60 60,70 52,60" fill="#e8a33d"/><polygon points="60,102 68,60 60,50 52,60" fill="#faf3e7"/></g><circle cx="60" cy="60" r="6" fill="#c65a33"/></svg>
+  <div id="introTitle" aria-label="SankalpKit"></div>
+  <p>Three promises. Ninety days at a time. A year you will actually remember.</p>
+  <div class="introbar"><i></i></div>
+  <small>Tap anywhere to begin</small>
+</div>
+
+<header><div class="wrap hbar">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#2b1a10"/><polygon points="60,20 69,60 60,70 51,60" fill="#e8a33d"/><polygon points="60,100 69,60 60,50 51,60" fill="#faf3e7"/><circle cx="60" cy="60" r="7" fill="#c65a33"/></svg>SankalpKit</a>
+  <nav aria-label="Sections"><a href="#compass">Year compass</a><a href="#sankalps">My three</a><a href="#sprint">90-day sprint</a><a href="#today">Today</a><a href="#review">Weekly review</a><a href="#guides">Guides</a></nav>
+  <span class="daychip" id="dayChip">Day 1</span>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <img class="bg" src="sankalpkit-hero.webp" alt="Sunrise over misty green hills with a journal and brass compass on a wooden railing" onerror="this.style.display='none'">
+  <div class="shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker">New year, kept gently</div>
+    <h1>Resolutions that survive <em>February.</em></h1>
+    <p class="lead">Most resolutions fail because there are too many, too big, with no weekly check-in. SankalpKit keeps it to three promises, one 90-day sprint, and a tiny step you can tick today.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b id="heroDay">1</b><span>Day of the year</span></div>
+      <div class="hstat"><b id="heroPct">0.3%</b><span>Of the year used</span></div>
+      <div class="hstat"><b id="heroLeft">364</b><span>Days still yours</span></div>
+      <div class="hstat"><b id="heroQuarter">Q1</b><span>Current quarter</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="compass"><div class="wrap reveal">
+  <div class="sec-head"><div class="kicker" style="color:var(--terra)">The year compass</div><h2>Four quarters, four seasons of effort</h2><p>Tap a quarter on the compass. Each one has a job — you do not need to do everything in January.</p></div>
+  <div class="compass-grid">
+    <div class="wheel" aria-label="Quarter selector">
+      <svg viewBox="0 0 340 340" aria-hidden="true">
+        <circle cx="170" cy="170" r="158" fill="#f3e7d3"/><circle cx="170" cy="170" r="158" fill="none" stroke="#e4d2b4" stroke-width="2"/>
+        <path d="M170 170 L170 22 A148 148 0 0 1 318 170 Z" fill="#e8a33d" opacity=".85"/>
+        <path d="M170 170 L318 170 A148 148 0 0 1 170 318 Z" fill="#c65a33" opacity=".8"/>
+        <path d="M170 170 L170 318 A148 148 0 0 1 22 170 Z" fill="#a9712f" opacity=".75"/>
+        <path d="M170 170 L22 170 A148 148 0 0 1 170 22 Z" fill="#7d8c3f" opacity=".65"/>
+        <circle cx="170" cy="170" r="62" fill="#2b1a10"/><circle cx="170" cy="170" r="62" fill="none" stroke="#e8a33d" stroke-width="2"/>
+        <text x="170" y="162" text-anchor="middle" fill="#ffd98f" font-family="Fraunces,serif" font-size="25" font-weight="800" id="wheelYear">2027</text>
+        <text x="170" y="188" text-anchor="middle" fill="#e8cfa5" font-size="12" letter-spacing="2">YOUR YEAR</text>
+      </svg>
+      <button class="qbtn on" id="q1" data-q="0">Q1<small>Jan – Mar</small></button>
+      <button class="qbtn" id="q2" data-q="1">Q2<small>Apr – Jun</small></button>
+      <button class="qbtn" id="q3" data-q="2">Q3<small>Jul – Sep</small></button>
+      <button class="qbtn" id="q4" data-q="3">Q4<small>Oct – Dec</small></button>
+    </div>
+    <div class="quarter-card">
+      <span class="pill" id="quarterPill">Q1 · Foundation</span>
+      <h3 id="quarterTitle">Plant, do not harvest</h3>
+      <p id="quarterText"></p>
+      <ul id="quarterList"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="sankalps"><div class="wrap reveal">
+  <div class="sec-head"><div class="kicker" style="color:var(--terra)">Step one · choose only three</div><h2>My three sankalps <span id="goalCount" style="color:var(--terra)"></span></h2><p>A sankalp is a promise with a reason. Three is the limit on purpose — a fourth promise usually steals energy from the first three. Sample cards are marked; replace them with your own.</p></div>
+  <div class="goal-grid" id="goalGrid"></div>
+
+  <h3 class="serif" style="font-size:1.5rem;margin:38px 0 6px">Start from a template</h3>
+  <p style="color:var(--muted);margin-bottom:8px">Tap one and it fills the form below. Change every word to make it yours.</p>
+  <div class="tpl-rail" id="tplRail"></div>
+
+  <div class="form-card" id="goalFormCard">
+    <h3 class="serif" style="font-size:1.5rem" id="formTitle">Add a sankalp</h3>
+    <p style="color:var(--muted);margin:6px 0 20px">Plain words win. If a friend cannot tell whether you did it this week, make the target clearer.</p>
+    <div class="form-grid">
+      <div class="field"><label for="fArea">Area of life</label><select id="fArea"><option>Health</option><option>Money</option><option>Career</option><option>Learning</option><option>Family</option><option>Creative</option><option>Calm</option><option>Kindness</option></select></div>
+      <div class="field"><label for="fTitle">The promise</label><input id="fTitle" placeholder="e.g. Walk 8,000 steps a day"><small>Short enough to say in one breath.</small></div>
+      <div class="field full"><label for="fWhy">Why it matters to you</label><input id="fWhy" placeholder="e.g. I want energy for my family, not just a smaller waist."></div>
+      <div class="field"><label for="fTarget">Measurable target</label><input id="fTarget" placeholder="e.g. 8,000 steps, 6 days a week"></div>
+      <div class="field"><label for="fWeekly">Weekly action</label><input id="fWeekly" placeholder="e.g. Sunday: plan walks for the week"></div>
+      <div class="field"><label for="fDaily">Daily tiny step (10 minutes or less)</label><input id="fDaily" placeholder="e.g. 10-minute walk after lunch"></div>
+      <div class="field"><label for="fIf">If–then rescue plan</label><input id="fIf" placeholder="e.g. If it rains, then I walk indoors for 10 minutes"><small>Decide the rescue before the bad day arrives.</small></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+      <button class="btn primary" id="addBtn">Save this sankalp</button>
+      <button class="btn" id="cancelEdit" style="display:none">Cancel editing</button>
+    </div>
+    <div class="msg" id="formMsg" role="status"></div>
+  </div>
+</div></section>
+
+<section id="sprint"><div class="wrap reveal">
+  <div class="sprint">
+    <div class="sec-head"><div class="kicker">Step two · ninety days</div><h2>The 90-day sprint</h2><p>A year is too long to hold in your head. Ninety days is one season — long enough to change, short enough to see the finish line. Tick each week when its job is done.</p></div>
+    <div class="sprint-top">
+      <label>Sprint start date<input type="date" id="sprintStart"></label>
+      <div class="sprint-facts">
+        <div class="fact"><b id="sprintEnd">—</b><span>Sprint ends</span></div>
+        <div class="fact"><b id="sprintWeek">Week 1</b><span>You are in</span></div>
+        <div class="fact"><b id="sprintPct">0%</b><span>Weeks ticked</span></div>
+      </div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="sprintBar"></i></div>
+    <div class="week-grid" id="weekGrid"></div>
+    <p style="color:#e3c9a2;font-size:.88rem;margin-top:16px">Days 85–90 are for measuring and celebrating, not for starting anything new. Then begin the next sprint with what you learned.</p>
+  </div>
+</div></section>
+
+<section id="today"><div class="wrap reveal">
+  <div class="sec-head"><div class="kicker" style="color:var(--terra)">Step three · today only</div><h2>The tiny step, <span id="todayDate">today</span></h2><p>Motivation comes and goes. A 10-minute step survives bad days. Tick each sankalp you touched today — touching counts.</p></div>
+  <div class="today-grid">
+    <div class="panel">
+      <h3>Did you touch it today?</h3>
+      <p class="sub">Tap a card when the tiny step is done. Tap again to undo.</p>
+      <div id="todayList"></div>
+      <div class="msg" id="missMsg" role="status"></div>
+    </div>
+    <div class="panel">
+      <h3>Your streak</h3>
+      <p class="sub">Days in a row with at least one tiny step. Missing once is life; the rule is never miss twice.</p>
+      <div class="streak-num"><span id="streakVal">0</span><span style="font-size:1.1rem;color:var(--muted)"> day streak</span></div>
+      <div class="dots" id="dots14" aria-label="Last 14 days"></div>
+      <p style="font-size:.82rem;color:var(--muted)">Last 14 days, today outlined on the right.</p>
+      <h3 style="margin-top:26px;font-size:1.2rem">Minutes given today</h3>
+      <div class="stepper">
+        <button id="minMinus" aria-label="Five minutes less">−</button>
+        <b><span id="minutesVal">0</span> min</b>
+        <button id="minPlus" aria-label="Five minutes more">+</button>
+      </div>
+      <p style="font-size:.84rem;color:var(--muted);margin-top:8px">Ten honest minutes beat a guilty zero. Log what you really gave.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="review"><div class="wrap reveal">
+  <div class="sec-head"><div class="kicker" style="color:var(--terra)">Step four · once a week</div><h2>The Sunday review</h2><p>Five minutes, once a week. Score the week honestly, write one win and one lesson, and change exactly one thing.</p></div>
+  <div class="today-grid">
+    <div class="panel">
+      <h3>How was this week?</h3>
+      <p class="sub">1 is a rough week, 5 is a week you would repeat.</p>
+      <div class="score-row" id="scoreRow"></div>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="field"><label for="revWin">One win, however small</label><input id="revWin" placeholder="e.g. Walked after lunch four days"></div>
+        <div class="field"><label for="revLesson">One lesson</label><input id="revLesson" placeholder="e.g. Late nights kill the morning walk"></div>
+        <div class="field"><label for="revAdjust">One change for next week</label><input id="revAdjust" placeholder="e.g. Shoes by the door before bed"></div>
+      </div>
+      <button class="btn primary" id="saveReview" style="margin-top:18px">Save this review</button>
+      <div class="msg" id="reviewMsg" role="status"></div>
+    </div>
+    <div class="panel">
+      <h3>Past reviews</h3>
+      <p class="sub">Average score: <b id="avgScore">—</b> · <span id="reviewCount">0 reviews</span></p>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="guides"><div class="wrap reveal">
+  <div class="sec-head"><div class="kicker" style="color:var(--terra)">When it gets hard</div><h2>Guides for the wobbly weeks</h2><p>Everyone wobbles around week three. These are the repairs that work.</p></div>
+  <div id="guideList"></div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="closing">
+    <img src="sankalpkit-flatlay.webp" alt="Brass compass, notebooks tied with twine, a small oil lamp and coffee on ivory linen" onerror="this.style.display='none'">
+    <div>
+      <div class="kicker" style="color:var(--terra)">Keep it close</div>
+      <h2>Your year, on one page</h2>
+      <p>Copy a plain summary of your three sankalps, sprint and streak — paste it into your notes, or send it to the friend who will ask you about it in March.</p>
+      <div class="actions">
+        <button class="btn dark" id="copyBtn">Copy my summary</button>
+        <button class="btn" id="removeSamples">Remove sample cards</button>
+        <button class="btn danger" id="eraseBtn">Erase everything</button>
+      </div>
+      <div class="msg" id="copyMsg" role="status"></div>
+      <p style="font-size:.84rem">Everything stays on this device (localStorage). No account, no sign-up, nothing leaves your phone.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">SankalpKit — three promises, ninety days at a time. Built as a single self-contained page; your data never leaves this device.</div></footer>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="step" id="coachStep">Step 1 of 3</div>
+  <h3 id="coachTitle">Pick only three</h3>
+  <p id="coachText"></p>
+  <button class="btn primary" id="coachBtn">Next</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY='sankalpkit_v1';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseDate(s){var p=String(s).split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x}
+function fmt(d){return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function dayOfYear(d){var start=new Date(d.getFullYear(),0,0);return Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start)/864e5)}
+function daysInYear(y){return (y%4===0&&y%100!==0)||y%400===0?366:365}
+
+var SAMPLES=[
+ {id:'s1',area:'Health',title:'Walk 8,000 steps a day',why:'I want energy at the end of the day, not just a smaller waist.',target:'8,000 steps, 6 days a week',weekly:'Sunday: plan the week\u2019s walks',daily:'10-minute walk after lunch',ifthen:'If it rains, then I walk indoors for 10 minutes',progress:10,sample:true},
+ {id:'s2',area:'Money',title:'Save \u20B95,000 every month',why:'A calm bank balance makes every other promise easier.',target:'\u20B95,000 moved on salary day',weekly:'Friday: check spending for 5 minutes',daily:'Note today\u2019s spending in one line',ifthen:'If an unplanned purchase calls, then I wait 24 hours',progress:0,sample:true},
+ {id:'s3',area:'Learning',title:'Read 12 books this year',why:'One book a month keeps my mind growing quietly.',target:'1 book finished each month',weekly:'Sunday: choose next week\u2019s chapters',daily:'Read 10 pages before bed',ifthen:'If I am too tired, then I read 2 pages only',progress:5,sample:true}
+];
+var TEMPLATES=[
+ {area:'Health',title:'Sleep by 11 pm',why:'Good sleep makes every other promise easier.',target:'In bed by 11 pm, 5 nights a week',weekly:'Sunday: set phone bedtime reminders',daily:'Screens off 20 minutes before bed',ifthen:'If a late call runs over, then I still wake at the same time'},
+ {area:'Money',title:'Build a \u20B950,000 safety fund',why:'Small savings turn emergencies into inconveniences.',target:'\u20B94,200 saved every month',weekly:'Friday: move leftover money to savings',daily:'One line: what I spent today',ifthen:'If the month is tight, then I save \u20B91,000 instead of zero'},
+ {area:'Career',title:'Ship one project every quarter',why:'Visible work opens doors that resumes cannot.',target:'4 finished projects this year',weekly:'Monday: pick the week\u2019s one deliverable',daily:'25 minutes of focused building',ifthen:'If work runs late, then I do 10 minutes before dinner'},
+ {area:'Learning',title:'Learn conversational Kannada',why:'Speaking the local language turns a city into home.',target:'Hold a 5-minute conversation by December',weekly:'Saturday: one practice chat with a friend',daily:'Learn 5 new words',ifthen:'If I miss a day, then I revise yesterday\u2019s words only'},
+ {area:'Family',title:'Call home every Sunday',why:'Family time does not happen by accident.',target:'One unhurried call every week',weekly:'Sunday 11 am: call, no multitasking',daily:'Send one small message or photo',ifthen:'If Sunday is busy, then I call Saturday evening'},
+ {area:'Creative',title:'Draw one page a week',why:'A sketchbook is proof I still play.',target:'52 pages by year end',weekly:'Wednesday evening: one full page',daily:'One 5-minute doodle',ifthen:'If I have no idea, then I draw what is on my desk'},
+ {area:'Calm',title:'Ten quiet minutes daily',why:'A calm start changes the whole day\u2019s weather.',target:'10 minutes of silence or prayer daily',weekly:'Sunday: one longer quiet hour',daily:'10 minutes before the phone',ifthen:'If I wake up late, then I take 2 quiet minutes'},
+ {area:'Kindness',title:'One kind act every week',why:'Small kindnesses compound like interest.',target:'52 kind acts this year',weekly:'Friday: choose this week\u2019s person',daily:'Thank one person properly',ifthen:'If the week slips, then I do two small acts next week'}
+];
+var QUARTERS=[
+ {pill:'Q1 \u00B7 Foundation',title:'Plant, do not harvest',text:'January to March is for roots. Pick your three sankalps, make the daily step embarrassingly small, and set up your surroundings so the right thing is the easy thing.',list:['Choose only three promises','Shrink the daily step to 10 minutes','Remove one obstacle from your path','Expect week three to wobble \u2014 it always does']},
+ {pill:'Q2 \u00B7 Momentum',title:'Let the streak carry you',text:'April to June is where small steps start compounding. Raise the target a little only if the tiny step feels boring, and protect the weekly review like an appointment.',list:['Raise one target by about 10%','Keep the Sunday review unbroken','Tell a friend your numbers','Celebrate 90 days properly']},
+ {pill:'Q3 \u00B7 The dip',title:'Survive the middle',text:'July to September is the quiet middle where novelty dies. This is normal. Shrink the step, lean on the if\u2013then rescue plan, and judge yourself on showing up, not on speed.',list:['Shrink steps before quitting them','Use the never-miss-twice rule','Re-read your \u201Cwhy\u201D for each sankalp','Swap one stale method, keep the promise']},
+ {pill:'Q4 \u00B7 Harvest',title:'Finish and tell the story',text:'October to December is for finishing lines and honest measuring. Close what can be closed, carry what still matters into next year, and write down what the year taught you.',list:['Measure every target honestly','Finish one thing completely','Write your year-in-review page','Choose next year\u2019s three from evidence']}
+];
+var WEEKS=['Baseline week','Fix your surroundings','Tiny step daily','First honest review','Add a friend','Raise it slightly','The wobble week','Rescue-plan week','Halfway measure','Make it social','Deepen one sankalp','Measure & celebrate'];
+var GUIDES=[
+ {t:'The never-miss-twice rule',b:'Missing one day is life \u2014 travel, illness, a family emergency. Missing twice is the start of a new habit: the habit of not doing it. So the rule is simple: whatever happens, do the tiny 2-minute version tomorrow. A 2-minute day keeps the chain alive.'},
+ {t:'Shrink it before you quit it',b:'When a promise feels heavy, do not abandon it \u2014 shrink it. 8,000 steps becomes a 10-minute walk. A chapter becomes 2 pages. \u20B95,000 becomes \u20B91,000. A shrunken promise kept beats a grand promise dropped, every single week.'},
+ {t:'Make the right thing easy',b:'Willpower is unreliable; surroundings are not. Shoes by the door, book on the pillow, savings moved on salary day before spending starts. Spend one Sunday removing friction and the next 90 days get easier for free.'},
+ {t:'The if\u2013then rescue plan',b:'Decide your response to trouble before trouble arrives: \u201CIf it rains, then I walk indoors.\u201D \u201CIf I am too tired, then 2 pages only.\u201D Written in calm moments, these plans fire automatically in hard ones.'},
+ {t:'Why three, not ten',b:'Every promise draws from the same small pool of attention. Ten resolutions means ten half-efforts and a guilty December. Three promises, each with a weekly action and a daily step, is a load a real life can carry.'},
+ {t:'Restarting after a bad month',b:'A lost month is not a lost year. Restart with a fresh 90-day sprint, a smaller daily step, and the lesson from your last review written at the top. The year still has quarters left \u2014 the compass does not care when you start.'}
+];
+
+function fresh(){return{seen:false,samples:true,goals:JSON.parse(JSON.stringify(SAMPLES)),sprintStart:todayStr(),weeks:{},checkins:{},minutes:{},reviews:[],score:0}}
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+if(!S.goals)S=fresh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* hero + compass */
+var now=new Date(),doy=dayOfYear(now),diy=daysInYear(now.getFullYear());
+$('heroDay').textContent=doy;
+$('heroPct').textContent=(doy/diy*100).toFixed(1)+'%';
+$('heroLeft').textContent=diy-doy;
+var qNow=Math.floor(now.getMonth()/3);
+$('heroQuarter').textContent='Q'+(qNow+1);
+$('dayChip').textContent='Day '+doy+' of '+diy;
+$('wheelYear').textContent=now.getFullYear();
+$('todayDate').textContent=fmt(now);
+function showQuarter(i){
+  var q=QUARTERS[i];
+  $('quarterPill').textContent=q.pill;$('quarterTitle').textContent=q.title;$('quarterText').textContent=q.text;
+  $('quarterList').innerHTML=q.list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+  var btns=document.querySelectorAll('.qbtn');
+  for(var k=0;k<btns.length;k++)btns[k].classList.toggle('on',k===i);
+}
+document.querySelectorAll('.qbtn').forEach(function(b){b.addEventListener('click',function(){showQuarter(+b.dataset.q)})});
+showQuarter(qNow);
+
+/* goals */
+var editingId=null;
+function renderGoals(){
+  $('goalCount').textContent='('+S.goals.length+' of 3)';
+  if(!S.goals.length){$('goalGrid').innerHTML='<div class="empty"><b>No sankalps yet.</b><br>Pick a template below or write your first promise. Three is plenty.</div>';return}
+  $('goalGrid').innerHTML=S.goals.map(function(g){
+    return '<article class="goal"><div class="area">'+esc(g.area)+(g.sample?' \u00B7 sample':'')+'</div><h3>'+esc(g.title)+'</h3><p class="why">'+esc(g.why)+'</p><dl>'+
+    '<div><dt>Target</dt><dd>'+esc(g.target)+'</dd></div>'+
+    '<div><dt>Weekly action</dt><dd>'+esc(g.weekly)+'</dd></div>'+
+    '<div><dt>Daily tiny step</dt><dd>'+esc(g.daily)+'</dd></div>'+
+    '<div><dt>Rescue plan</dt><dd>'+esc(g.ifthen)+'</dd></div></dl>'+
+    '<div class="prog-row"><label style="font-size:.8rem;font-weight:700" for="prog-'+g.id+'">Year progress</label><input type="range" min="0" max="100" step="5" value="'+g.progress+'" id="prog-'+g.id+'" class="progRange" data-id="'+g.id+'"><span class="prog-val" id="pv-'+g.id+'">'+g.progress+'%</span></div>'+
+    '<div class="goal-actions"><button class="btn" data-edit="'+g.id+'">Edit</button><button class="btn danger" data-del="'+g.id+'">Remove</button></div></article>';
+  }).join('');
+  document.querySelectorAll('.progRange').forEach(function(r){r.addEventListener('input',function(){
+    var g=S.goals.find(function(x){return x.id===r.dataset.id});if(!g)return;
+    g.progress=+r.value;$('pv-'+g.id).textContent=g.progress+'%';save();
+  })});
+  document.querySelectorAll('[data-edit]').forEach(function(b){b.addEventListener('click',function(){startEdit(b.dataset.edit)})});
+  document.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){
+    S.goals=S.goals.filter(function(x){return x.id!==b.dataset.del});save();renderGoals();renderToday();
+    setMsg('formMsg','Removed. A free slot is an invitation, not an obligation.',true);
+  })});
+}
+function setMsg(id,text,ok){var m=$(id);m.textContent=text;m.className='msg'+(ok?' ok':'')}
+function fillForm(g){
+  $('fArea').value=g.area;$('fTitle').value=g.title;$('fWhy').value=g.why;$('fTarget').value=g.target;
+  $('fWeekly').value=g.weekly;$('fDaily').value=g.daily;$('fIf').value=g.ifthen;
+}
+function clearForm(){['fTitle','fWhy','fTarget','fWeekly','fDaily','fIf'].forEach(function(id){$(id).value=''});editingId=null;$('formTitle').textContent='Add a sankalp';$('addBtn').textContent='Save this sankalp';$('cancelEdit').style.display='none'}
+function startEdit(id){
+  var g=S.goals.find(function(x){return x.id===id});if(!g)return;
+  editingId=id;fillForm(g);$('formTitle').textContent='Edit this sankalp';$('addBtn').textContent='Save changes';$('cancelEdit').style.display='';
+  $('goalFormCard').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('cancelEdit').addEventListener('click',function(){clearForm();setMsg('formMsg','Editing cancelled.',true)});
+$('addBtn').addEventListener('click',function(){
+  var g={area:$('fArea').value,title:$('fTitle').value.trim(),why:$('fWhy').value.trim(),target:$('fTarget').value.trim(),weekly:$('fWeekly').value.trim(),daily:$('fDaily').value.trim(),ifthen:$('fIf').value.trim()};
+  if(!g.title||!g.target||!g.daily){setMsg('formMsg','Please fill the promise, the measurable target and the daily tiny step \u2014 those three carry the whole system.');return}
+  if(editingId){
+    var old=S.goals.find(function(x){return x.id===editingId});
+    if(old){Object.assign(old,g);old.sample=false}
+    setMsg('formMsg','Saved. A clearer promise is a kinder promise.',true);
+  }else{
+    if(S.goals.length>=3){setMsg('formMsg','Three is the limit \u2014 on purpose. Remove or finish one sankalp before adding another.');return}
+    g.id='g'+Date.now();g.progress=0;S.goals.push(g);
+    setMsg('formMsg','Sankalp saved. Now tick today\u2019s tiny step below.',true);
+  }
+  save();clearForm();renderGoals();renderToday();
+});
+/* templates */
+$('tplRail').innerHTML=TEMPLATES.map(function(t,i){return '<button class="tpl" data-tpl="'+i+'"><b>'+esc(t.title)+'</b><span>'+esc(t.area)+' \u00B7 '+esc(t.target)+'</span></button>'}).join('');
+document.querySelectorAll('[data-tpl]').forEach(function(b){b.addEventListener('click',function(){
+  clearForm();fillForm(TEMPLATES[+b.dataset.tpl]);
+  setMsg('formMsg','Template loaded \u2014 change every word to make it yours, then save.',true);
+  $('goalFormCard').scrollIntoView({behavior:'smooth',block:'center'});
+})});
+
+/* sprint */
+function sprintEnd(start){return addDays(parseDate(start),89)}
+function renderSprint(){
+  if(!S.sprintStart)S.sprintStart=todayStr();
+  $('sprintStart').value=S.sprintStart;
+  var start=parseDate(S.sprintStart),end=sprintEnd(S.sprintStart);
+  $('sprintEnd').textContent=fmt(end);
+  var diff=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/864e5);
+  var wk=diff<0?0:Math.min(12,Math.floor(diff/7)+1);
+  $('sprintWeek').textContent=diff<0?'Starts soon':(diff>89?'Complete':'Week '+wk+' of 12');
+  var done=Object.keys(S.weeks).filter(function(k){return S.weeks[k]}).length;
+  var pct=Math.round(done/12*100);
+  $('sprintPct').textContent=pct+'%';$('sprintBar').style.width=pct+'%';
+  $('weekGrid').innerHTML=WEEKS.map(function(w,i){
+    var n=i+1,cls='week'+(S.weeks[n]?' done':'')+(n===wk&&diff>=0&&diff<=89?' now':'');
+    return '<button class="'+cls+'" data-week="'+n+'" aria-pressed="'+!!S.weeks[n]+'"><span class="tick">\u2713</span><b>Week '+n+'</b><p>'+esc(w)+'</p></button>';
+  }).join('');
+  document.querySelectorAll('[data-week]').forEach(function(b){b.addEventListener('click',function(){
+    var n=b.dataset.week;S.weeks[n]=!S.weeks[n];save();renderSprint();
+  })});
+}
+$('sprintStart').addEventListener('change',function(){if(this.value){S.sprintStart=this.value;save();renderSprint()}});
+
+/* today + streak */
+function anyCheckin(dateStr){var c=S.checkins[dateStr]||{};return Object.keys(c).some(function(k){return c[k]})}
+function streak(){
+  var n=0,d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(!anyCheckin(todayStr(d)))d=addDays(d,-1);
+  while(anyCheckin(todayStr(d))){n++;d=addDays(d,-1);if(n>400)break}
+  return n;
+}
+function renderToday(){
+  var t=todayStr(),c=S.checkins[t]||{};
+  if(!S.goals.length){$('todayList').innerHTML='<p style="color:var(--muted)">Add a sankalp above and its tiny step will appear here.</p>'}
+  else $('todayList').innerHTML=S.goals.map(function(g){
+    var on=!!c[g.id];
+    return '<button class="today-item'+(on?' done':'')+'" data-today="'+g.id+'" aria-pressed="'+on+'"><span class="box">\u2713</span><span><b>'+esc(g.title)+'</b><span>'+esc(g.daily)+'</span></span></button>';
+  }).join('');
+  document.querySelectorAll('[data-today]').forEach(function(b){b.addEventListener('click',function(){
+    var tt=todayStr();S.checkins[tt]=S.checkins[tt]||{};
+    S.checkins[tt][b.dataset.today]=!S.checkins[tt][b.dataset.today];
+    save();renderToday();
+  })});
+  $('streakVal').textContent=streak();
+  var dots='';
+  for(var i=13;i>=0;i--){var d=addDays(now,-i);dots+='<span class="dot'+(anyCheckin(todayStr(d))?' on':'')+(i===0?' today':'')+'" title="'+fmt(d)+'"></span>'}
+  $('dots14').innerHTML=dots;
+  $('minutesVal').textContent=S.minutes[t]||0;
+  var y=todayStr(addDays(now,-1));
+  if(anyCheckin(t))setMsg('missMsg','Touched today. That is the whole secret, repeated.',true);
+  else if(anyCheckin(y))setMsg('missMsg','Yesterday counted. One tiny step today keeps the chain unbroken.',true);
+  else setMsg('missMsg','No step ticked yet today. Two minutes counts \u2014 start there.',false);
+}
+$('minPlus').addEventListener('click',function(){var t=todayStr();S.minutes[t]=Math.min(600,(S.minutes[t]||0)+5);save();renderToday()});
+$('minMinus').addEventListener('click',function(){var t=todayStr();S.minutes[t]=Math.max(0,(S.minutes[t]||0)-5);save();renderToday()});
+
+/* review */
+var SCORE_LABELS=['Rough','Wobbly','Steady','Strong','Repeat it'];
+function renderScore(){
+  $('scoreRow').innerHTML=SCORE_LABELS.map(function(l,i){
+    var v=i+1;return '<button class="score'+(S.score===v?' on':'')+'" data-score="'+v+'" aria-pressed="'+(S.score===v)+'">'+v+'<small>'+l+'</small></button>';
+  }).join('');
+  document.querySelectorAll('[data-score]').forEach(function(b){b.addEventListener('click',function(){S.score=+b.dataset.score;save();renderScore()})});
+}
+function renderReviews(){
+  $('reviewCount').textContent=S.reviews.length+(S.reviews.length===1?' review':' reviews');
+  if(!S.reviews.length){$('avgScore').textContent='\u2014';$('reviewList').innerHTML='<p style="color:var(--muted)">No reviews yet. Your first Sunday review takes five minutes and changes the next week.</p>';return}
+  var avg=S.reviews.reduce(function(a,r){return a+r.score},0)/S.reviews.length;
+  $('avgScore').textContent=avg.toFixed(1)+' / 5';
+  $('reviewList').innerHTML=S.reviews.slice().reverse().map(function(r){
+    return '<div class="review-item"><b>'+esc(r.date)+' \u00B7 '+r.score+'/5</b><p><b style="color:var(--ink)">Win:</b> '+esc(r.win)+'</p><p><b style="color:var(--ink)">Lesson:</b> '+esc(r.lesson)+'</p><p><b style="color:var(--ink)">Next week:</b> '+esc(r.adjust)+'</p></div>';
+  }).join('');
+}
+$('saveReview').addEventListener('click',function(){
+  var win=$('revWin').value.trim(),lesson=$('revLesson').value.trim(),adjust=$('revAdjust').value.trim();
+  if(!S.score){setMsg('reviewMsg','Pick a score first \u2014 honest, not kind.');return}
+  if(!win||!adjust){setMsg('reviewMsg','Add at least one win and one change for next week.');return}
+  S.reviews.push({date:fmt(now),score:S.score,win:win,lesson:lesson||'\u2014',adjust:adjust});
+  S.score=0;$('revWin').value='';$('revLesson').value='';$('revAdjust').value='';
+  save();renderScore();renderReviews();
+  setMsg('reviewMsg','Review saved. See you next Sunday.',true);
+});
+
+/* guides */
+$('guideList').innerHTML=GUIDES.map(function(g,i){
+  return '<div class="guide'+(i===0?' open':'')+'"><button data-guide="'+i+'" aria-expanded="'+(i===0)+'">'+esc(g.t)+'<span class="chev">\u2304</span></button><div class="body">'+esc(g.b)+'</div></div>';
+}).join('');
+document.querySelectorAll('[data-guide]').forEach(function(b){b.addEventListener('click',function(){
+  var box=b.parentElement,open=box.classList.toggle('open');b.setAttribute('aria-expanded',open);
+})});
+
+/* closing actions */
+$('copyBtn').addEventListener('click',function(){
+  var lines=['My SankalpKit year \u2014 day '+doy+' of '+diy,''];
+  S.goals.forEach(function(g,i){lines.push((i+1)+'. '+g.title+' ('+g.area+') \u2014 '+g.progress+'%');lines.push('   Why: '+g.why);lines.push('   Daily tiny step: '+g.daily)});
+  lines.push('','90-day sprint: '+fmt(parseDate(S.sprintStart))+' to '+fmt(sprintEnd(S.sprintStart)));
+  lines.push('Streak: '+streak()+' days \u00B7 Reviews done: '+S.reviews.length);
+  var text=lines.join('\n');
+  function done(){setMsg('copyMsg','Summary copied. Send it to someone who will ask in March.',true)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){setMsg('copyMsg','Copy was blocked by the browser \u2014 your summary is still safe on this page.')}ta.remove()}
+});
+$('removeSamples').addEventListener('click',function(){
+  var before=S.goals.length;
+  S.goals=S.goals.filter(function(g){return !g.sample});S.samples=false;save();renderGoals();renderToday();
+  setMsg('copyMsg',before>S.goals.length?'Sample cards removed. The slots are yours now.':'No sample cards left \u2014 these are all yours.',true);
+});
+var eraseArmed=false;
+$('eraseBtn').addEventListener('click',function(){
+  if(!eraseArmed){eraseArmed=true;this.textContent='Tap again to erase all';setMsg('copyMsg','This clears sankalps, check-ins and reviews from this device.');return}
+  var seen=S.seen;S=fresh();S.seen=seen;S.goals=[];S.samples=false;eraseArmed=false;
+  this.textContent='Erase everything';save();renderGoals();renderSprint();renderToday();renderScore();renderReviews();clearForm();
+  setMsg('copyMsg','Erased. A blank page, ready when you are.',true);
+});
+
+/* intro + coach */
+var title='SANKALPKIT';
+$('introTitle').innerHTML=title.split('').map(function(c,i){return '<span style="animation-delay:'+(i*70)+'ms">'+c+'</span>'}).join('');
+var introDone=false;
+function endIntro(){
+  if(introDone)return;introDone=true;$('intro').classList.add('done');
+  if(!S.seen)setTimeout(function(){$('coach').classList.add('show')},450);
+}
+$('intro').addEventListener('click',endIntro);
+$('intro').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')endIntro()});
+setTimeout(endIntro,S.seen?1100:3800);
+var COACH=[
+ {t:'Pick only three',b:'Three promises with a reason each. The sample cards show the shape \u2014 replace them with your own words.'},
+ {t:'Ninety days at a time',b:'Set your sprint start date and tick one week at a time. A season is easier to hold than a year.'},
+ {t:'Tick today, review Sunday',b:'A 10-minute tiny step daily, a 5-minute review weekly. That rhythm is the whole system.'}
+];
+var coachI=0;
+function renderCoach(){
+  $('coachStep').textContent='Step '+(coachI+1)+' of 3';
+  $('coachTitle').textContent=COACH[coachI].t;$('coachText').textContent=COACH[coachI].b;
+  $('coachBtn').textContent=coachI===2?'Start my year':'Next';
+}
+$('coachBtn').addEventListener('click',function(){
+  if(coachI<2){coachI++;renderCoach()}
+  else{$('coach').classList.remove('show');S.seen=true;save()}
+});
+renderCoach();
+
+/* reveal on scroll */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+}else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+
+renderGoals();renderSprint();renderToday();renderScore();renderReviews();save();
+window.__sankalp={dayOfYear:dayOfYear,daysInYear:daysInYear,sprintEnd:sprintEnd,streak:streak};
+})();
+</script>
+</body>
+</html>
